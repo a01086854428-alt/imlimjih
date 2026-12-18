@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 지현언니 덕질결산</title>
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --surface: #ffffff;
+      --ink: #171717;
+      --muted: #6c6862;
+      --line: #e2dcd2;
+      --accent: #171717;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+
+    .stepper {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .step-pill {
+      flex: 1;
+      padding: 9px 10px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+    }
+
+    .step-pill.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px 22px;
+    }
+
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* Page 1 */
+    .hero-center {
+      text-align: center;
+      padding: 44px 12px;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .sub {
+      margin: 0 auto 28px;
+      max-width: 420px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .nickname-input {
+      width: 100%;
+      max-width: 360px;
+      padding: 15px 18px;
+      font-size: 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--line);
+      background: #faf9f6;
+      color: var(--ink);
+      outline: none;
+      text-align: center;
+      display: block;
+      margin: 0 auto 14px;
+    }
+
+    .nickname-input:focus {
+      border-color: var(--ink);
+      background: #fff;
+    }
+
+    .shake {
+      animation: shake 0.32s ease;
+      border-color: #d93829 !important;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    .btn {
+      appearance: none;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 20px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: #efece6;
+      color: var(--ink);
+    }
+
+    .btn-full { width: 100%; max-width: 360px; }
+
+    /* Page 2 */
+    .recap-header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .recap-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    .recap-target {
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      margin-top: 2px;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 520px) {
+      .photo-grid { grid-template-columns: 1fr; }
+    }
+
+    .slot {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px;
+      background: #faf9f6;
+    }
+
+    .slot-box {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      border-radius: 10px;
+      border: 1.5px dashed #c8c1b6;
+      background: #fff;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .slot-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .slot-placeholder {
+      text-align: center;
+      padding: 12px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .slot-placeholder strong {
+      display: block;
+      color: var(--ink);
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .slot-label {
+      margin: 9px 2px 2px;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .slot-desc {
+      margin: 0 2px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .slot-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      gap: 6px;
+    }
+
+    .mini-btn {
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .nav-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .nav-row .btn { flex: 1; }
+
+    /* Page 3 */
+    .theme-bar {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .theme-chip {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .theme-chip.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .poster-preview {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      display: block;
+      background: #fff;
+    }
+
+    .hint {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    input[type="file"] { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="stepper" aria-label="진행 단계">
+      <div class="step-pill active" id="pill-1">1. 닉네임</div>
+      <div class="step-pill" id="pill-2">2. 6칸 사진</div>
+      <div class="step-pill" id="pill-3">3. 완성본 저장</div>
+    </div>
+
+    <!-- 1장: 닉네임 입력 -->
+    <section class="card page active" id="page-1">
+      <div class="hero-center">
+        <div class="eyebrow">2026 FAN RECAP</div>
+        <h1>지현언니 덕질결산</h1>
+        <p class="sub">첫 장에 닉네임을 적고, 6장의 사진으로 나만의 2026 지현언니 결산 이미지를 만들어보세요.</p>
+        <input
+          type="text"
+          id="nicknameInput"
+          class="nickname-input"
+          maxlength="20"
+          placeholder="닉네임을 입력하세요 (예: 효주)"
+          autocomplete="off"
+        />
+        <button type="button" class="btn btn-primary btn-full" id="toPage2Btn">다음으로</button>
+      </div>
+    </section>
+
+    <!-- 2장: 6칸 사진 업로드 -->
+    <section class="card page" id="page-2">
+      <div class="recap-header">
+        <div class="recap-title" id="recapHeaderTitle">2026 닉네임‘s 덕질결산</div>
+        <div class="recap-target">지현언니</div>
+      </div>
+
+      <div class="photo-grid" id="photoGrid"></div>
+
+      <div class="nav-row">
+        <button type="button" class="btn btn-secondary" id="backToPage1Btn">이전</button>
+        <button type="button" class="btn btn-primary" id="generateBtn">결산 완성하기</button>
+      </div>
+    </section>
+
+    <!-- 3장: 완성 결과물 및 저장 -->
+    <section class="card page" id="page-3">
+      <div class="theme-bar">
+        <button type="button" class="theme-chip active" data-theme="cream">크림</button>
+        <button type="button" class="theme-chip" data-theme="white">화이트</button>
+        <button type="button" class="theme-chip" data-theme="black">블랙</button>
+      </div>
+
+      <img id="posterPreview" class="poster-preview" alt="완성된 2026 지현언니 덕질결산 이미지" />
+      <canvas id="posterCanvas" width="1080" height="1620" style="display:none;"></canvas>
+      <p class="hint">모바일에서는 아래 저장 버튼을 누르거나 이미지를 길게 눌러 사진첩에 저장할 수 있습니다.</p>
+
+      <div class="nav-row">
+        <button type="button" class="btn btn-secondary" id="backToPage2Btn">사진 수정</button>
+        <button type="button" class="btn btn-primary" id="saveBtn">사진첩에 저장하기</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const SLOTS = [
+      { key: "hmc", label: "올해의 헤메코", desc: "헤어·메이크업·코디가 완벽했던 날" },
+      { key: "selfie", label: "올해의 셀카", desc: "저장 버튼 누르게 만든 베스트 셀카" },
+      { key: "mirror", label: "올해의 거울샷", desc: "분위기랑 비율 다 잡은 거울 컷" },
+      { key: "stage", label: "올해의 공연", desc: "현장의 온도가 생생하게 남은 무대" },
+      { key: "candid", label: "올해의 남찍사", desc: "자연스러운 순간이 담긴 직찍·비하인드" },
+      { key: "persona", label: "올해의 의인화", desc: "지현언니를 닮은 계절·사물·풍경 한 컷" }
+    ];
+
+    const THEMES = {
+      cream: { bg: "#f6f3ee", card: "#ffffff", ink: "#171717", muted: "#6c6862", border: "#ded7cc" },
+      white: { bg: "#ffffff", card: "#f8f8f8", ink: "#111111", muted: "#666666", border: "#e2e2e2" },
+      black: { bg: "#121214", card: "#1c1c20", ink: "#f7f7f8", muted: "#a5a5b0", border: "#2f2f36" }
+    };
+
+    const state = {
+      nickname: "",
+      photos: Array(6).fill(null), // { img: HTMLImageElement, dataUrl: string }
+      theme: "cream"
+    };
+
+    const pages = {
+      1: document.getElementById("page-1"),
+      2: document.getElementById("page-2"),
+      3: document.getElementById("page-3")
+    };
+    const pills = {
+      1: document.getElementById("pill-1"),
+      2: document.getElementById("pill-2"),
+      3: document.getElementById("pill-3")
+    };
+
+    function goPage(num) {
+      [1, 2, 3].forEach((n) => {
+        pages[n].classList.toggle("active", n === num);
+        pills[n].classList.toggle("active", n === num);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderSlots() {
+      const grid = document.getElementById("photoGrid");
+      grid.innerHTML = "";
+
+      SLOTS.forEach((slot, idx) => {
+        const container = document.createElement("div");
+        container.className = "slot";
+
+        const fileInput = document.createElement("input");
+        fileInput.type = "file";
+        fileInput.accept = "image/*";
+
+        const box = document.createElement("div");
+        box.className = "slot-box";
+        box.addEventListener("click", () => fileInput.click());
+
+        const current = state.photos[idx];
+        if (current) {
+          const img = document.createElement("img");
+          img.src = current.dataUrl;
+          img.alt = slot.label;
+          box.appendChild(img);
+        } else {
+          box.innerHTML = `
+            <div class="slot-placeholder">
+              <strong>+ 사진 추가</strong>
+              <span>${slot.label}</span>
+            </div>
+          `;
+        }
+
+        const labelEl = document.createElement("div");
+        labelEl.className = "slot-label";
+        labelEl.textContent = slot.label;
+
+        const descEl = document.createElement("div");
+        descEl.className = "slot-desc";
+        descEl.textContent = slot.desc;
+
+        const actions = document.createElement("div");
+        actions.className = "slot-actions";
+
+        const changeBtn = document.createElement("button");
+        changeBtn.type = "button";
+        changeBtn.className = "mini-btn";
+        changeBtn.textContent = current ? "교체" : "선택";
+        changeBtn.addEventListener("click", () => fileInput.click());
+
+        actions.appendChild(changeBtn);
+
+        if (current) {
+          const removeBtn = document.createElement("button");
+          removeBtn.type = "button";
+          removeBtn.className = "mini-btn";
+          removeBtn.textContent = "삭제";
+          removeBtn.addEventListener("click", () => {
+            state.photos[idx] = null;
+            renderSlots();
+          });
+          actions.appendChild(removeBtn);
+        }
+
+        fileInput.addEventListener("change", (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            const img = new Image();
+            img.onload = () => {
+              state.photos[idx] = { img, dataUrl: reader.result };
+              renderSlots();
+            };
+            img.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+        });
+
+        container.append(fileInput, box, labelEl, descEl, actions);
+        grid.appendChild(container);
+      });
+    }
+
+    function drawCoverImage(ctx, img, x, y, w, h) {
+      const imgRatio = img.width / img.height;
+      const boxRatio = w / h;
+      let sx = 0, sy = 0, sw = img.width, sh = img.height;
+
+      if (imgRatio > boxRatio) {
+        sw = img.height * boxRatio;
+        sx = (img.width - sw) / 2;
+      } else {
+        sh = img.width / boxRatio;
+        sy = (img.height - sh) / 2;
+      }
+      ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function buildPoster() {
+      const canvas = document.getElementById("posterCanvas");
+      const ctx = canvas.getContext("2d");
+      const t = THEMES[state.theme] || THEMES.cream;
+      const W = canvas.width;
+      const H = canvas.height;
+
+      ctx.fillStyle = t.bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // 상단 헤더
+      ctx.textAlign = "center";
+      ctx.fillStyle = t.muted;
+      ctx.font = "700 30px Pretendard, 'Apple SD Gothic Neo', sans-serif";
+      ctx.fillText(`2026 ${state.nickname}‘s 덕질결산`, W / 2, 110);
+
+      ctx.fillStyle = t.ink;
+      ctx.font = "900 72px Pretendard, 'Apple SD Gothic Neo', sans-serif";
+      ctx.fillText("지현언니", W / 2, 195);
+
+      // 2x3 그리드
+      const marginX = 64;
+      const gapX = 28;
+      const gapY = 30;
+      const startY = 245;
+      const cols = 2;
+      const cellW = (W - marginX * 2 - gapX) / cols;
+      const cellH = 385;
+
+      SLOTS.forEach((slot, idx) => {
+        const col = idx % cols;
+        const row = Math.floor(idx / cols);
+        const x = marginX + col * (cellW + gapX);
+        const y = startY + row * (cellH + gapY);
+
+        ctx.fillStyle = t.card;
+        ctx.strokeStyle = t.border;
+        ctx.lineWidth = 2;
+        roundRect(ctx, x, y, cellW, cellH, 24);
+        ctx.fill();
+        ctx.stroke();
+
+        const imgPad = 14;
+        const imgW = cellW - imgPad * 2;
+        const imgH = 262;
+        const imgX = x + imgPad;
+        const imgY = y + imgPad;
+
+        ctx.save();
+        roundRect(ctx, imgX, imgY, imgW, imgH, 16);
+        ctx.clip();
+
+        const photo = state.photos[idx];
+        if (photo && photo.img) {
+          drawCoverImage(ctx, photo.img, imgX, imgY, imgW, imgH);
+        } else {
+          ctx.fillStyle = t.bg;
+          ctx.fillRect(imgX, imgY, imgW, imgH);
+          ctx.fillStyle = t.muted;
+          ctx.textAlign = "center";
+          ctx.font = "600 22px Pretendard, 'Apple SD Gothic Neo', sans-serif";
+          ctx.fillText("NO PHOTO", imgX + imgW / 2, imgY + imgH / 2 + 8);
+        }
+        ctx.restore();
+
+        ctx.textAlign = "left";
+        ctx.fillStyle = t.ink;
+        ctx.font = "800 26px Pretendard, 'Apple SD Gothic Neo', sans-serif";
+        ctx.fillText(slot.label, x + 18, imgY + imgH + 40);
+
+        ctx.fillStyle = t.muted;
+        ctx.font = "500 18px Pretendard, 'Apple SD Gothic Neo', sans-serif";
+        ctx.fillText(slot.desc.slice(0, 26), x + 18, imgY + imgH + 72);
+      });
+
+      // 하단 푸터
+      ctx.textAlign = "center";
+      ctx.fillStyle = t.muted;
+      ctx.font = "600 22px Pretendard, 'Apple SD Gothic Neo', sans-serif";
+      ctx.fillText("2026 ARCHIVE · JIHYUN", W / 2, H - 56);
+
+      document.getElementById("posterPreview").src = canvas.toDataURL("image/png");
+    }
+
+    // 이벤트 바인딩
+    const nicknameInput = document.getElementById("nicknameInput");
+    document.getElementById("toPage2Btn").addEventListener("click", () => {
+      const value = nicknameInput.value.trim();
+      if (!value) {
+        nicknameInput.classList.remove("shake");
+        void nicknameInput.offsetWidth;
+        nicknameInput.classList.add("shake");
+        nicknameInput.focus();
+        return;
+      }
+      state.nickname = value;
+      document.getElementById("recapHeaderTitle").textContent = `2026 ${state.nickname}‘s 덕질결산`;
+      goPage(2);
+    });
+
+    document.getElementById("backToPage1Btn").addEventListener("click", () => goPage(1));
+    document.getElementById("backToPage2Btn").addEventListener("click", () => goPage(2));
+
+    document.getElementById("generateBtn").addEventListener("click", () => {
+      buildPoster();
+      goPage(3);
+    });
+
+    document.querySelectorAll(".theme-chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".theme-chip").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.theme = btn.dataset.theme;
+        buildPoster();
+      });
+    });
+
+    document.getElementById("saveBtn").addEventListener("click", () => {
+      const canvas = document.getElementById("posterCanvas");
+      const link = document.createElement("a");
+      const safeNick = (state.nickname || "fan").replace(/[^a-zA-Z0-9가-힣_-]/g, "_");
+      link.download = `2026_${safeNick}_jihyun_recap.png`;
+      link.href = canvas.toDataURL("image/png");
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    });
+
+    renderSlots();
+  </script>
+</body>
+</html>
